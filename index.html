@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeliSim</title>
+  <meta name="description" content="A pure HTML CSS JS supermarket deli work simulator prototype.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <button id="kitchenBtn" class="navBtn">← Kitchen</button>
+      <section class="shiftPanel">
+        <h1>DeliSim</h1>
+        <div><strong id="dayLabel">Monday</strong> <span id="clock">10:00 AM</span> <span id="schedule">Shift 10–8</span></div>
+        <button id="menuBtn">Game Menu / Schedule</button>
+      </section>
+      <button id="fridgeBtn" class="navBtn">Fridge →</button>
+    </header>
+
+    <main class="screen active" id="floorScreen">
+      <section class="customerCounter">
+        <div class="counterHeader"><h2>Customer Counter</h2><button id="spawnCustomer">Next customer</button></div>
+        <div id="customers" class="customers"></div>
+        <div id="dialogue" class="dialogue">Click a customer to hear their order. Serve tickets in order unless you want trouble.</div>
+      </section>
+
+      <section id="casePanel" class="casePanel open">
+        <button id="caseToggle" class="caseToggle">▾ Deli Case</button>
+        <div class="caseScroller" id="caseScroller"></div>
+      </section>
+
+      <section class="workGrid">
+        <aside class="saladCase station">
+          <h2>Salad Case</h2>
+          <div id="salads" class="salads"></div>
+          <button id="scoopSalad">Scoop selected salad</button>
+        </aside>
+
+        <section class="slicer station" data-slicer="meat">
+          <h2>Meat Slicer <span id="meatClean" class="status good">clean</span></h2>
+          <div class="slicerTop dropzone" data-zone="meatTop">TOP: drop meat block</div>
+          <input id="meatBlade" type="range" min="0" max="10" value="0" aria-label="meat blade">
+          <div class="bladeLabel">BLADE: drag left/right to slice</div>
+          <div id="meatStack" class="stack dropzone" draggable="true">STACK: empty</div>
+          <button data-clean="meat">clean slicer</button>
+        </section>
+
+        <section class="slicer station" data-slicer="cheese">
+          <h2>Cheese Slicer <span id="cheeseClean" class="status good">clean</span></h2>
+          <div class="slicerTop dropzone" data-zone="cheeseTop">TOP: drop cheese block</div>
+          <input id="cheeseBlade" type="range" min="0" max="10" value="0" aria-label="cheese blade">
+          <div class="bladeLabel">BLADE: drag left/right to slice</div>
+          <div id="cheeseStack" class="stack dropzone" draggable="true">STACK: empty</div>
+          <button data-clean="cheese">clean slicer</button>
+        </section>
+
+        <section class="scale station">
+          <h2>Scale + Tagger <span class="hobart">HT-ish</span></h2>
+          <div id="scaleTop" class="scaleTop dropzone">TOP: drop sliced stack or salad</div>
+          <button id="screenToggle">toggle Hobart screen</button>
+          <div id="scaleScreen" class="scaleScreen open">
+            <div class="lcd"><span id="weightReadout">0.00 lb</span><span id="priceReadout">CODE ----</span></div>
+            <div id="codeTabs" class="tabs"></div>
+            <select id="codeSelect"></select>
+            <button id="printTag">Print tag</button>
+          </div>
+        </section>
+
+        <section class="bag station">
+          <h2>Ziploc Bag Holder</h2>
+          <div id="bagZone" class="bagZone dropzone">Drop tagged order here</div>
+          <button id="handoff">Hand to current ticket</button>
+        </section>
+      </section>
+
+      <section class="logPanel">
+        <h2>Shift Log / Trouble</h2>
+        <ul id="log"></ul>
+      </section>
+    </main>
+
+    <main class="screen" id="kitchenScreen">
+      <button class="backFloor">← Back to counter</button>
+      <h2>Kitchen</h2>
+      <p>Dishes, prep tubs, heat wrap, mop bucket, broom, and closing tools live here.</p>
+      <div class="toolRack" id="toolRack"></div>
+      <section class="closing station">
+        <h3>Closing Checklist</h3>
+        <ul id="closingList"></ul>
+      </section>
+    </main>
+
+    <main class="screen" id="fridgeScreen">
+      <button class="backFloor">← Back to counter</button>
+      <h2>Walk-in Fridge</h2>
+      <p>Drag backup product blocks to the deli case restock dock.</p>
+      <div id="fridgeInventory" class="fridgeInventory"></div>
+      <div id="restockDock" class="restockDock dropzone">Display case restock dock</div>
+    </main>
+
+    <dialog id="gameMenu">
+      <h2>Schedule + Notes</h2>
+      <p>Your selected shift is <strong>10:00 AM–8:00 PM</strong>. Closing checklist unlocks after 7:30 PM.</p>
+      <p>Public prototype uses placeholder product codes. Add real codes privately in <code>game.js</code>.</p>
+      <button id="closeMenu">Close</button>
+    </dialog>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
